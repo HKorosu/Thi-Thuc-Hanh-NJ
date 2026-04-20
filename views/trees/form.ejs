@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" class="light-style">
+  <head>
+    <%- include('../partials/head', { title: pageTitle }) %>
+  </head>
+  <body>
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-page">
+        <%- include('../partials/header', { activePage: 'trees' }) %>
+
+        <div class="content-wrapper">
+          <div class="container-fluid flex-grow-1 container-p-y px-4">
+            <div class="card page-header-card mb-4">
+              <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                <div>
+                  <h4 class="fw-bold mb-1"><%= pageTitle %></h4>
+                  <p class="mb-0 text-muted">Use the Materio form layout to add or edit TreeShop entries.</p>
+                </div>
+                <a href="/trees" class="btn btn-outline-primary">Back to list</a>
+              </div>
+            </div>
+
+            <div class="card shadow-sm rounded-4 mb-4">
+              <div class="card-body">
+                <form id="treeForm" action="<%= formAction %>" method="post" enctype="multipart/form-data">
+                  <div class="row gy-4">
+                    <div class="col-12">
+                      <div class="form-floating form-floating-outline">
+                        <input
+                          type="text"
+                          id="treename"
+                          name="treename"
+                          class="form-control <% if (errors.treename) { %>is-invalid<% } %>"
+                          placeholder="Tree Name"
+                          value="<%= tree.treename || '' %>"
+                          required
+                        />
+                        <label for="treename">Tree Name</label>
+                        <% if (errors.treename) { %>
+                          <div class="form-error"><%= errors.treename %></div>
+                        <% } %>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="form-floating form-floating-outline">
+                        <textarea
+                          id="description"
+                          name="description"
+                          class="form-control <% if (errors.description) { %>is-invalid<% } %>"
+                          placeholder="Description"
+                          style="height: 140px;"
+                          required
+                        ><%= tree.description || '' %></textarea>
+                        <label for="description">Description</label>
+                        <% if (errors.description) { %>
+                          <div class="form-error"><%= errors.description %></div>
+                        <% } %>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-lg-8">
+                      <label for="image" class="form-label">Image URL / Path</label>
+                      <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="bx bx-link"></i></span>
+                        <input
+                          type="text"
+                          id="image"
+                          name="image"
+                          class="form-control"
+                          placeholder="Enter image URL or path"
+                          value="<%= tree.image || '' %>"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                      <label for="imageFile" class="form-label">Upload Image</label>
+                      <div class="mb-3">
+                        <input class="form-control" type="file" id="imageFile" name="imageFile" accept="image/*" />
+                      </div>
+                    </div>
+
+                    <% if (tree.image) { %>
+                      <div class="col-12">
+                        <div class="border rounded p-3">
+                          <p class="mb-2"><strong>Current image preview</strong></p>
+                          <img src="<%= tree.image %>" alt="Tree image" class="tree-image-preview" />
+                        </div>
+                      </div>
+                    <% } %>
+
+                    <div class="col-12 d-flex gap-2 justify-content-end">
+                      <button type="button" id="resetForm" class="btn btn-outline-secondary">Reset</button>
+                      <button type="submit" class="btn btn-primary"><%= submitLabel %></button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <%- include('../partials/footer') %>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var resetButton = document.getElementById('resetForm');
+        var treeForm = document.getElementById('treeForm');
+
+        if (resetButton && treeForm) {
+          resetButton.addEventListener('click', function () {
+            treeForm.reset();
+          });
+        }
+      });
+    </script>
+    <%- include('../partials/scripts') %>
+  </body>
+</html>
